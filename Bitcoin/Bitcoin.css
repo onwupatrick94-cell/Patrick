@@ -1,0 +1,299 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BitWave — Secure Bitcoin Services</title>
+  <meta name="description" content="BitWave — institutional-grade Bitcoin custody, trading, and payment solutions.">  <!-- Favicons (SVG or PNG) -->  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>₿</text></svg>">  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#98a0b3;
+      --accent:#f7931a; /* bitcoin orange */
+      --accent-2:#1fb6ff; /* sky blue accent */
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg) 0%, #071021 100%);
+      color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:40px 20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb56b);font-weight:700;color:#071021;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .brand h1{font-size:18px;margin:0}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a.cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 14px;border-radius:10px;color:#071021}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;margin-bottom:44px}
+    .eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:0.12em;font-size:12px}
+    .headline{font-size:36px;margin:12px 0 10px}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ffb56b);color:#071021}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* card */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .feature{padding:12px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .feature h4{margin:8px 0 4px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* right column - pricing / signup */
+    .signup{position:relative}
+    .form-row{display:flex;gap:8px;margin-bottom:8px}
+    input[type=email]{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* trust */
+    .trust{display:flex;gap:18px;align-items:center;margin-top:16px;color:var(--muted);font-size:13px}
+
+    /* section */
+    section{margin:48px 0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+    /* footer */
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding-top:26px;margin-top:36px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+      nav a{display:none}
+      .logo{width:46px;height:46px}
+      .headline{font-size:26px}
+    }
+
+    /* subtle animations */
+    .fade-up{transform:translateY(8px);opacity:0;transition:all 600ms cubic-bezier(.2,.9,.2,1)}
+    .in-view{transform:none;opacity:1}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+  </style></head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">₿</div>
+        <div>
+          <h1>BitWave</h1>
+          <div class="muted" style="font-size:12px;margin-top:4px">Secure Bitcoin custody & services</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#security">Security</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact" class="cta">Get Started</a>
+      </nav>
+    </header><main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Institutional · Regulated</div>
+      <h2 class="headline">Enterprise-grade Bitcoin custody, trading & payments</h2>
+      <p class="lead">BitWave offers bank-level custody, low-latency liquidity, and compliance-ready tools so institutions can integrate Bitcoin confidently.</p>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="scrollToSection('pricing')">Request demo</button>
+        <button class="btn btn-ghost" onclick="scrollToSection('products')">Explore products</button>
+      </div>
+
+      <div class="trust">
+        <div class="muted">Trusted by</div>
+        <strong>FinCorp</strong>
+        <strong>Atlas Fund</strong>
+        <strong>MerchantPay</strong>
+      </div>
+
+      <div class="features">
+        <div class="feature card fade-up">
+          <strong>Cold & Hot Custody</strong>
+          <p>Multi-sig cold storage with insured hot wallets for operational needs.</p>
+        </div>
+        <div class="feature card fade-up">
+          <strong>API & Wallet SDKs</strong>
+          <p>Developer-friendly APIs for payments, withdrawals, and balance monitoring.</p>
+        </div>
+        <div class="feature card fade-up">
+          <strong>Institutional Trading</strong>
+          <p>Low slippage execution and OTC services backed by deep liquidity partners.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="signup card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <div style="font-size:13px;color:var(--muted)">Start with BitWave</div>
+          <div style="font-weight:700;font-size:18px">Create an account</div>
+        </div>
+        <div style="font-size:30px">₿</div>
+      </div>
+
+      <form id="leadForm" onsubmit="return submitLead(event)">
+        <div class="form-row">
+          <input type="email" id="email" placeholder="Work email" required />
+        </div>
+        <div class="form-row">
+          <input type="text" id="company" placeholder="Company name (optional)" />
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-primary" type="submit">Request access</button>
+          <button class="btn btn-ghost" type="button" onclick="scrollToSection('contact')">Contact sales</button>
+        </div>
+
+        <div id="formMsg" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
+      </form>
+
+      <div style="margin-top:14px;font-size:13px;color:var(--muted)">Bank-level encryption · SOC2 compliant · Insurance available</div>
+    </aside>
+  </section>
+
+  <section id="products">
+    <div class="container card" style="padding:22px">
+      <h3>Products</h3>
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <h4>Custody & Security</h4>
+          <p class="muted">Cold storage, HSM-backed key management, multi-sig, geographic key splits, and periodic attestation reports.</p>
+
+          <h4 style="margin-top:18px">Payments & Wallets</h4>
+          <p class="muted">Seamless BTC checkout, custodial and non-custodial options, and fraud detection for merchant flows.</p>
+        </div>
+        <div>
+          <h4>Trading & Liquidity</h4>
+          <p class="muted">API trading, OTC desk, and customizable execution algos for large orders.</p>
+
+          <h4 style="margin-top:18px">Compliance & Reporting</h4>
+          <p class="muted">AML/KYC integrations, on-chain monitoring, and exportable audit-ready reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="container">
+      <h3>Security-first philosophy</h3>
+      <p class="muted">We combine cryptographic best practices with institutional controls: independent audits, cold storage air-gapped processes, and strict operational playbooks.</p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container card" style="padding:22px">
+      <h3>Pricing</h3>
+      <p class="muted">Transparent, usage-based pricing and enterprise SLAs. Typical stack: custody fee + per-transaction fee + optional managed services.</p>
+
+      <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:220px">
+          <h4>Startup</h4>
+          <div class="muted">For small teams and early merchants</div>
+          <ul class="muted">
+            <li>Basic custody</li>
+            <li>API access</li>
+            <li>Email support</li>
+          </ul>
+        </div>
+        <div class="card" style="flex:1;min-width:220px">
+          <h4>Business</h4>
+          <div class="muted">Priority support, higher limits</div>
+          <ul class="muted">
+            <li>Advanced keys & roles</li>
+            <li>SLAs</li>
+            <li>API rate limits raised</li>
+          </ul>
+        </div>
+        <div class="card" style="flex:1;min-width:220px">
+          <h4>Enterprise</h4>
+          <div class="muted">Tailored solutions, dedicated team</div>
+          <ul class="muted">
+            <li>On-premise HSM options</li>
+            <li>Dedicated account manager</li>
+            <li>Custom integrations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container card" style="padding:22px">
+      <h3>Contact sales</h3>
+      <p class="muted">Have a large deposit or integration request? Contact our team and we'll reply within 48 hours.</p>
+
+      <form onsubmit="return submitContact(event)" style="margin-top:12px">
+        <div class="form-row"><input type="text" id="name" placeholder="Full name" required></div>
+        <div class="form-row"><input type="email" id="cemail" placeholder="Work email" required></div>
+        <div class="form-row"><input type="text" id="msg" placeholder="Brief message" required></div>
+        <div style="display:flex;gap:8px"><button class="btn btn-primary" type="submit">Send message</button><button class="btn btn-ghost" type="button" onclick="document.getElementById('cemail').value='';">Clear</button></div>
+        <div id="contactMsg" style="margin-top:10px;color:var(--muted)"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© <span id="year"></span> BitWave. All rights reserved.</div>
+  <div class="muted">Docs · Privacy · Terms</div>
+</footer>
+
+  </div>  <script>
+    // small utilities & demo JS (no backend)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // scroll helper
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // demo form submit (replace with real API in production)
+    function submitLead(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const company = document.getElementById('company').value;
+      const msg = document.getElementById('formMsg');
+      // basic email validation
+      if(!/^\S+@\S+\.\S+$/.test(email)){
+        msg.textContent = 'Please enter a valid email.';return false;
+      }
+      msg.textContent = 'Thanks! We\'ll be in touch via ' + email + '.';
+      // clear form
+      document.getElementById('email').value='';document.getElementById('company').value='';
+      return false;
+    }
+
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('cemail').value;
+      const message = document.getElementById('msg').value;
+      const out = document.getElementById('contactMsg');
+      if(!name||!email||!message){out.textContent='Please fill all fields.';return false}
+      out.textContent = 'Message sent. We will reply to ' + email + ' soon.';
+      document.getElementById('name').value='';document.getElementById('cemail').value='';document.getElementById('msg').value='';
+      return false;
+    }
+
+    // small intersection observer to trigger entrance animations
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view') })
+    },{threshold:0.12});
+    document.querySelectorAll('.fade-up').forEach(n=>obs.observe(n));
+  </script></body>
+</html>
